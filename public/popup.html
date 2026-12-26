@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="stylesheet" href="popup.css"><title>Skiply</title>
+<header><div class="brand"><img src="icons/icon48.png" width="36" height="36" alt=""><h1>Skiply</h1></div><button class="ghost" id="pin" disabled>固定到侧边栏</button><label class="ghost language"><span data-i18n="语言">语言</span><select id="language" aria-label="语言"><option value="zh">简体中文</option><option value="en">English</option></select></label><span class="pill" id="state">已关闭</span></header>
+<dialog id="titleBox" aria-labelledby="titleLabel"><form id="titleForm">
+<label id="titleLabel" for="showName" data-i18n="剧集名称">剧集名称</label>
+<input id="showName" maxlength="64" required autofocus autocomplete="off">
+<div class="buttons"><button type="button" id="dismiss" data-i18n="取消">取消</button><button type="submit" class="primary" data-i18n="确定">确定</button></div>
+</form></dialog><main><p hidden id="inactive" class="hint" data-i18n="已切换标签页。请返回原视频，或关闭侧边栏后在新页面重新打开。">已切换标签页。请返回原视频，或关闭侧边栏后在新页面重新打开。</p><div id="controls">
+<section><div class="heading"><select id="shows" aria-label="选择电视剧"></select><button id="add" data-i18n="+ 添加剧名">+ 添加剧名</button></div>
+
+<div id="playing">当前播放： —</div>
+<div class="transport">
+<button class="step" id="rewind" title="后退 5 秒" aria-label="后退 5 秒" disabled><span>5</span></button>
+<progress id="bar" aria-label="视频进度" max="100" value="0"></progress>
+<button class="step" id="forward" title="前进 5 秒" aria-label="前进 5 秒" disabled><span>5</span></button>
+</div>
+<div id="time">—</div>
+<div id="deck">
+<button class="primary" id="power" aria-pressed="false">开启 跳过检测</button>
+<div id="film" aria-hidden="true"><div id="reel"></div><canvas id="wave" width="960" height="96"></canvas></div>
+</div>
+<div class="line" id="signal"></div>
+<div id="message"></div></section>
+<div id="notice" role="status"></div>
+<section><div class="heading"><h2 data-i18n="跳过规则">跳过规则</h2><button id="new" data-i18n="＋ 添加规则">＋ 添加规则</button></div>
+<div id="list"></div>
+<dialog id="editor" aria-labelledby="editTitle"><h2 id="editTitle">编辑跳过规则</h2>
+<input id="name" maxlength="64" required placeholder="输入规则名称" aria-label="规则名称">
+
+<div class="clockLine"><span data-i18n="跳过总时长">跳过总时长</span><span class="clock"><input id="skipTimeMin" aria-label="跳过分钟" inputmode="numeric" maxlength="3" placeholder="00"><b>:</b><input id="skipTimeSec" aria-label="跳过秒" inputmode="numeric" maxlength="2" placeholder="00"></span></div>
+<p class="hint" data-i18n="从点击采样的位置算起。采样期间请保持 1× 播放。">从点击采样的位置算起。采样期间请保持 1× 播放。</p>
+<button id="sample">开始采样 · 5 秒</button><div id="quality"></div>
+<div id="editNotice" role="status"></div><div class="buttons"><button class="primary" id="save" data-i18n="保存规则">保存规则</button><button id="cancel" data-i18n="取消">取消</button></div>
+</dialog>
+<div id="rangeBox" hidden>
+<label><input type="checkbox" id="useRange"> <span data-i18n="添加剧集中无需检测的时间段（可选）">添加剧集中无需检测的时间段（可选）</span></label>
+<div id="rangeRow" hidden>
+<div class="clockLine"><span data-i18n="从视频进度">从视频进度</span><span class="clock"><input id="fromMin" aria-label="开始分钟" inputmode="numeric" maxlength="3" placeholder="00"><b>:</b><input id="fromSec" aria-label="开始秒" inputmode="numeric" maxlength="2" placeholder="00"></span></div>
+<div class="clockLine"><span data-i18n="至视频结束前">至视频结束前</span><span class="clock"><input id="remainMin" aria-label="距结束分钟" inputmode="numeric" maxlength="3" placeholder="00"><b>:</b><input id="remainSec" aria-label="距结束秒" inputmode="numeric" maxlength="2" placeholder="00"></span></div>
+<button id="applyRange" hidden data-i18n="保存时段">保存时段</button>
+</div></div></section>
+<details><summary data-i18n="剧集管理与备份">剧集管理与备份</summary>
+<div class="buttons"><button id="rename" data-i18n="重命名当前剧">重命名当前剧</button><button id="remove" data-i18n="删除当前剧">删除当前剧</button>
+<button id="export" data-i18n="导出全部规则">导出全部规则</button><button id="import" data-i18n="导入规则.JSON">导入规则.JSON</button></div>
+<input type="file" id="file" hidden accept=".json"></details>
+<details><summary data-i18n="开发者工具">开发者工具</summary><p id="dev"></p>
+<div class="buttons"><button id="skip" data-i18n="跳过 10 秒">跳过 10 秒</button><button id="copy" data-i18n="复制日志">复制日志</button></div>
+<div id="log"></div><button id="clear" data-i18n="清空日志">清空日志</button>
+<button id="record" data-i18n="导出 5 秒测试录音">导出 5 秒测试录音</button></details>
+</div></main><script type="module" src="popup.js"></script></html>
