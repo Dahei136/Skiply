@@ -1,2 +1,2 @@
 # Skiply
-A browser extension built for binge-watchers. Skip the intros and outros, and enjoy uninterrupted streaming.
+A browser extension for binge-watchers that automatically skips intros and outros while watching shows on streaming websites.
