@@ -36,7 +36,7 @@ header,.line{flex-wrap:wrap;row-gap:6px}
 #time{text-align:center;font-size:12px;color:#9bafc5;font-variant-numeric:tabular-nums;margin-top:-7px}
 #signal:empty{display:none}
 #rangeBox{padding:10px 0 0;border-top:1px solid #334154;color:#c1cddd}
-#rangeBox label{display:flex;align-items:center;gap:5px;cursor:pointer}
+#rangeLabel{line-height:1.55;text-wrap:pretty}
 
 #rangeRow:not([hidden]),#titleForm{display:grid;gap:10px}
 #rangeRow{margin-top:12px}

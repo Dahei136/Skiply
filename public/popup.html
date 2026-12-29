@@ -32,8 +32,8 @@
 <div id="editNotice" role="status"></div><div class="buttons"><button class="primary" id="save" data-i18n="保存规则">保存规则</button><button id="cancel" data-i18n="取消">取消</button></div>
 </dialog>
 <div id="rangeBox" hidden>
-<label><input type="checkbox" id="useRange"> <span data-i18n="添加剧集中无需检测的时间段（可选）">添加剧集中无需检测的时间段（可选）</span></label>
-<div id="rangeRow" hidden>
+<p id="rangeLabel" data-i18n="剧集中无需检测的时间段（可不填 则默认全程检测）">剧集中无需检测的时间段（可不填 则默认全程检测）</p>
+<div id="rangeRow" role="group" aria-labelledby="rangeLabel">
 <div class="clockLine"><span data-i18n="从视频进度">从视频进度</span><span class="clock"><input id="fromMin" aria-label="开始分钟" inputmode="numeric" maxlength="3" placeholder="00"><b>:</b><input id="fromSec" aria-label="开始秒" inputmode="numeric" maxlength="2" placeholder="00"></span></div>
 <div class="clockLine"><span data-i18n="至视频结束前">至视频结束前</span><span class="clock"><input id="remainMin" aria-label="距结束分钟" inputmode="numeric" maxlength="3" placeholder="00"><b>:</b><input id="remainSec" aria-label="距结束秒" inputmode="numeric" maxlength="2" placeholder="00"></span></div>
 <button id="applyRange" hidden data-i18n="保存时段">保存时段</button>

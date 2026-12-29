@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Skiply",
-  "version": "0.9.5",
+  "version": "0.9.7",
   "description": "Learn repeated audio locally and skip matching video segments.",
   "minimum_chrome_version": "116",
   "permissions": [

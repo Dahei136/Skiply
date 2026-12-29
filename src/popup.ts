@@ -110,32 +110,39 @@ document.querySelectorAll<HTMLInputElement>('.clock input').forEach(input=>{
  input.oninput=()=>{input.value=input.value.replace(/[^0-9]/g,'')};
  input.onblur=()=>{if(input.value)input.value=input.value.padStart(2,'0')};
 });
-function rangeButton(){
- const fields=['fromMin','fromSec','remainMin','remainSec'].map(id=>$(id).value);
- $('applyRange').hidden=!$('useRange').checked||!rangeChanged(show()?.quietRange,fields);
-}
-$('rangeRow').addEventListener('input',rangeButton);
+const rangeFields=()=>['fromMin','fromSec','remainMin','remainSec'].map(id=>String($(id).value));
+// Input only updates the button. Keep it visible while typing, even when
+// intermediate digits temporarily match the last saved time.
+$('rangeRow').addEventListener('input',()=>{
+ const fields=rangeFields();
+ if(!show()?.quietRange&&!fields.some(Boolean))$('applyRange').hidden=true;
+ else if(rangeChanged(show()?.quietRange,fields))$('applyRange').hidden=false;
+});
 function renderRange(){
  const q=show()?.quietRange;
- $('rangeBox').hidden=!show();$('useRange').checked=!!q;$('rangeRow').hidden=!q;
- fillClock('from',q?.[0]);fillClock('remain',q?.[1]);rangeButton();
+ $('rangeBox').hidden=!show();
+ fillClock('from',q?.[0]);fillClock('remain',q?.[1]);
+ $('applyRange').hidden=true;
 }
-async function updateRange(enabled:boolean){
- const current=show(),old=current.quietRange;
+bind('applyRange',async()=>{
+ const current=show();
+ if(!current)return;
+ const fields=rangeFields(),enabled=fields.some(Boolean);
+ const old=current.quietRange;
+ // Validate both clocks before changing either the model or the inputs.
  if(enabled){
-  current.quietRange=[readClock('from'),readClock('remain'),'end'];
+  current.quietRange=[readDigits(fields[0],fields[1]),readDigits(fields[2],fields[3]),'end'];
  }else delete current.quietRange;
  try{await chrome.storage.local.set({library:validate(lib)})}
- catch(e){current.quietRange=old;renderRange();throw e}
- renderRange();
+ catch(e){
+  if(old)current.quietRange=old;else delete current.quietRange;
+  throw e;
+ }
+ if(current!==show())return;
+ if(rangeFields().every((value,i)=>value===fields[i]))renderRange();
  if(own)await rpc('range',{quietRange:current.quietRange});
  notice(enabled?t('已保存当前剧的时段'):t('已取消当前剧的时段'));
-}
-$('useRange').onchange=run(async()=>{
- if($('useRange').checked){$('rangeRow').hidden=false;rangeButton();$('fromMin').focus()}
- else await updateRange(false);
 });
-bind('applyRange',()=>updateRange(true));
 function library(resetRange=true){
  if(resetRange)renderRange();
  const hint=new Option(t('请添加新剧名/选择已有剧名'),'');hint.disabled=true;
@@ -206,6 +213,11 @@ for(const op of ['skip','clear'])bind(op,()=>rpc(op));
 bind('copy',async()=>{await navigator.clipboard.writeText($('log').textContent);notice(t('已复制'))});
 bind('record',async()=>{if(confirm(t('仅导出自己拥有或获准录制的测试音频。开始录制？')))await rpc('record',{authorized:true})});
 bind('export',()=>{
+ const fields=rangeFields();
+ if(show()&&(show().quietRange||fields.some(Boolean))&&rangeChanged(show().quietRange,fields)){
+  $('applyRange').focus();
+  throw Error(t('请先保存时段，再导出规则。'));
+ }
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(lib)],{type:'application/json'}));link.download='Skiply-rules.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
 });
 bind('import',()=>{$('file').value='';$('file').click()});
@@ -261,7 +273,7 @@ $('file').onchange=run(async()=>{
   if(changes.language){localize(changes.language.newValue);void refresh()}
   if(!changes.library?.newValue)return;
   const next=validate(changes.library.newValue);
-  if(JSON.stringify(next)===JSON.stringify(lib))return;
+  if(JSON.stringify(next)===JSON.stringify(validate(lib)))return;
   lib=next;library();$('editor').close();
   notice(t('规则库已在另一界面更新'));
  });

@@ -86,3 +86,12 @@ test('saved ranges hide save until a time value changes',async()=>{
  assert.ok(rangeChanged(q,['06','00','02','05']));
  assert.equal(rangeChanged(q,['05','00','02','05']),false);
 });
+
+test('both views always show interval fields for a selected series without a checkbox',async()=>{
+ for(const name of ['popup','panel']){
+  const html=await readFile(new URL('../dist/'+name+'.html',import.meta.url),'utf8');
+  assert.doesNotMatch(html,/id="useRange"/);
+  assert.match(html,/剧集中无需检测的时间段（可不填 则默认全程检测）/);
+  assert.doesNotMatch(html,/<div id="rangeRow"[^>]*hidden/);
+ }
+});
